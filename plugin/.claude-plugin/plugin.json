@@ -1,0 +1,11 @@
+{
+  "name": "agent-harness",
+  "version": "1.0.0",
+  "description": "Multi-agent orchestration harness: plan → implement → test → review ∥ audit → verify → document pipeline with quality-gate hooks, producing production-ready output.",
+  "author": {
+    "name": "Miguel",
+    "email": "carlomigueldy@yahoo.com"
+  },
+  "hooks": "./hooks/hooks.json",
+  "keywords": ["orchestration", "multi-agent", "pipeline", "quality-gates"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "agent-harness-marketplace",
+  "owner": {
+    "name": "Miguel",
+    "email": "carlomigueldy@yahoo.com"
+  },
+  "plugins": [
+    {
+      "name": "agent-harness",
+      "source": "./plugin",
+      "description": "Multi-agent delivery pipeline with planner, implementers, test engineer, parallel review/audit, release verifier, docs writer, and enforcement hooks."
+    }
+  ]
+}

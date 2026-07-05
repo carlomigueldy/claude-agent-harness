@@ -1,0 +1,54 @@
+# Runs the multi-agent pipeline headlessly.
+# - PR review: parallel code review + security audit posted as a comment.
+# - Manual dispatch: full pipeline for a stated goal.
+name: claude-pipeline
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+  workflow_dispatch:
+    inputs:
+      goal:
+        description: "Goal for the full pipeline"
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  pr-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: >
+            /parallel-review origin/${{ github.base_ref }}...HEAD
+            Then post the merged findings table and verdict as a PR comment.
+          claude_args: "--max-turns 40"
+
+  full-pipeline:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: "/orchestrate ${{ inputs.goal }}"
+          claude_args: "--max-turns 120"
+      - name: Archive pipeline artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-artifacts
+          path: |
+            docs/pipeline/
